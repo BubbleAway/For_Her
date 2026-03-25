@@ -368,7 +368,7 @@ function openNoChoiceScreen() {
   els.noChoiceMessageBox.textContent = NO_CHALLENGE_MESSAGE;
   els.noPleaseCounter.textContent = `0 / ${TARGET_CLICKS}`;
   els.noPleaseBtn.disabled = true;
-  els.noPleaseBtn.textContent = "please";
+  els.noPleaseBtn.textContent = "I'm sorry";
   if (els.noApologiseBtn) els.noApologiseBtn.disabled = false;
   if (els.noPleaseGameArea) els.noPleaseGameArea.classList.add("hidden");
   showScreen("noChoiceScreen");
@@ -382,7 +382,7 @@ function handleNoApologiseClick() {
   state.noChoiceActive = true;
   els.noPleaseCounter.textContent = `0 / ${TARGET_CLICKS}`;
   els.noPleaseBtn.disabled = false;
-  els.noPleaseBtn.textContent = "please";
+  els.noPleaseBtn.textContent = "I'm sorry";
 
   els.noApologiseBtn.disabled = true;
   els.noPleaseGameArea.classList.remove("hidden");
