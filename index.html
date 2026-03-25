@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secret Lock Screen</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="matrixCanvas" class="matrix-canvas hidden" aria-hidden="true"></canvas>
+    <div id="globalHeartsLayer" class="global-hearts hidden" aria-hidden="true"></div>
+
+    <main class="app">
+      <section id="lockScreen" class="screen">
+        <h1>Private Access</h1>
+        <p class="subtitle">Only approved users may continue.</p>
+
+        <label for="codeInput" class="label">Enter Access Code</label>
+        <input
+          id="codeInput"
+          class="text-input"
+          type="text"
+          autocomplete="off"
+          placeholder="XXXX-1234"
+        />
+
+        <div class="button-row">
+          <button id="enterCodeBtn" class="btn btn-primary">Enter Code</button>
+          <button id="downloadCodeBtn" class="btn btn-secondary">Download Code</button>
+        </div>
+
+        <p id="lockMessage" class="message"></p>
+      </section>
+
+      <section id="downloadScreen" class="screen hidden">
+        <h2>Downloading Password Package</h2>
+        <p class="subtitle">Decrypting network stream...</p>
+
+        <div class="progress-wrap">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <p id="progressText" class="progress-text">0%</p>
+        <p id="downloadStatus" class="message"></p>
+
+        <button id="fixDownloadBtn" class="btn btn-warning hidden">Fix Download</button>
+      </section>
+
+      <section id="gameScreen" class="screen hidden">
+        <h2>Connection Repair Minigame</h2>
+        <p class="subtitle">Press the repair button 50 times.</p>
+        <p id="clickCounter" class="progress-text">0 / 50</p>
+        <div id="repairArena" class="repair-arena">
+          <button id="repairBtn" class="btn btn-primary repair-target">Repair</button>
+        </div>
+      </section>
+
+      <section id="rewardScreen" class="screen hidden">
+        <h2>Repair Complete</h2>
+        <p class="subtitle">Your access code is ready.</p>
+        <div id="codeDisplay" class="code-display">----</div>
+        <button id="copyCodeBtn" class="btn btn-primary">Copy Code</button>
+        <p id="copyMessage" class="message"></p>
+      </section>
+
+      <section id="quizScreen" class="screen hidden">
+        <h2>Memory Quiz</h2>
+        <p class="subtitle">Answer 3 questions to forge the final message.</p>
+        <p id="quizCounter" class="progress-text">Question 1 / 3</p>
+        <p id="quizQuestion" class="memory-text"></p>
+        <div id="quizAnswers" class="quiz-grid">
+          <button class="btn btn-secondary quiz-answer" type="button" data-index="0"></button>
+          <button class="btn btn-secondary quiz-answer" type="button" data-index="1"></button>
+          <button class="btn btn-secondary quiz-answer" type="button" data-index="2"></button>
+          <button class="btn btn-secondary quiz-answer" type="button" data-index="3"></button>
+        </div>
+        <p id="quizMessage" class="message"></p>
+      </section>
+
+      <section id="lifeDownloadScreen" class="screen hidden">
+        <h2>Downloading Another Life</h2>
+        <p class="subtitle">Restoring chance... please wait.</p>
+        <div class="progress-wrap">
+          <div id="lifeProgressFill" class="progress-fill"></div>
+        </div>
+        <p id="lifeProgressText" class="progress-text">0%</p>
+      </section>
+
+      <section id="memoryGameScreen" class="screen hidden">
+        <h2>Quick Match</h2>
+        <p class="subtitle">Find all 5 matching sets (3 cards each).</p>
+        <p id="matchCounter" class="progress-text">0 / 5 sets</p>
+        <div id="matchGrid" class="match-grid"></div>
+        <p id="matchMessage" class="message"></p>
+      </section>
+
+      <section id="minigameMenuScreen" class="screen hidden">
+        <h2>Minigame Menu</h2>
+        <p class="subtitle">Complete them in order to forge the final message.</p>
+        <div class="menu-grid">
+          <button id="menuStartQuickMatchBtn" class="menu-tile" type="button">
+            <div class="menu-icon">🧩</div>
+            <div class="menu-title">Quick Match</div>
+            <div id="menuStatusQuickMatch" class="menu-status">Locked</div>
+          </button>
+          <button id="menuStartGame2Btn" class="menu-tile" type="button" disabled>
+            <div class="menu-icon">⚡</div>
+            <div class="menu-title">Signal Tap</div>
+            <div id="menuStatusGame2" class="menu-status">Locked</div>
+          </button>
+          <button id="menuStartGame3Btn" class="menu-tile" type="button" disabled>
+            <div class="menu-icon">🧠</div>
+            <div class="menu-title">Micro Sequence</div>
+            <div id="menuStatusGame3" class="menu-status">Locked</div>
+          </button>
+          <button id="menuStartQuizBtn" class="menu-tile" type="button" disabled>
+            <div class="menu-icon">📝</div>
+            <div class="menu-title">Final Quiz</div>
+            <div id="menuStatusQuiz" class="menu-status">Locked</div>
+          </button>
+        </div>
+        <p id="menuMessage" class="message"></p>
+      </section>
+
+      <section id="game2Screen" class="screen hidden">
+        <h2>Signal Tap</h2>
+        <p class="subtitle">Tap when the signal turns ON.</p>
+        <p id="game2Counter" class="progress-text">0 / 5 hits</p>
+        <div class="game2-arena">
+          <button id="game2SignalBtn" class="game2-signal" type="button" disabled>
+            OFF
+          </button>
+        </div>
+        <p id="game2Message" class="message"></p>
+        <button id="game2StartBtn" class="btn btn-primary" type="button">Start Signal Tap</button>
+      </section>
+
+      <section id="game3Screen" class="screen hidden">
+        <h2>Micro Sequence</h2>
+        <p class="subtitle">Repeat the flashing pad pattern.</p>
+        <p id="game3RoundCounter" class="progress-text">Round 1 / 3</p>
+        <div class="game3-grid">
+          <button id="g3pad0" class="game3-pad" type="button" aria-label="Pad 1" disabled></button>
+          <button id="g3pad1" class="game3-pad" type="button" aria-label="Pad 2" disabled></button>
+          <button id="g3pad2" class="game3-pad" type="button" aria-label="Pad 3" disabled></button>
+          <button id="g3pad3" class="game3-pad" type="button" aria-label="Pad 4" disabled></button>
+        </div>
+        <button id="game3StartBtn" class="btn btn-primary" type="button">Start Micro Sequence</button>
+        <p id="game3Message" class="message"></p>
+      </section>
+
+      <section id="finalScreen" class="screen final-screen hidden">
+        <div id="forgeRow" class="forge-row" aria-hidden="true"></div>
+        <div class="final-message-card">
+          <h2>Final Message</h2>
+          <div id="finalMessageText" class="final-slide-note final-message-text"></div>
+          <div class="final-choices">
+            <button id="finalYesBtn" class="btn btn-primary" type="button">Yes</button>
+            <button id="finalNoBtn" class="btn btn-secondary" type="button">No</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="yesSiteScreen" class="screen hidden">
+        <div id="yesSiteMessageBox" class="final-slide-note"></div>
+      </section>
+
+      <section id="noChoiceScreen" class="screen hidden">
+        <div id="noChoiceMessageBox" class="final-slide-note"></div>
+        <div class="no-choice-actions">
+          <button id="noApologiseBtn" class="btn btn-secondary" type="button">Apologise</button>
+        </div>
+        <div id="noPleaseGameArea" class="hidden">
+          <p id="noPleaseCounter" class="progress-text">0 / 50</p>
+          <div id="noPleaseArena" class="repair-arena">
+            <button id="noPleaseBtn" class="btn btn-primary repair-target" type="button">I'm Sorry</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
